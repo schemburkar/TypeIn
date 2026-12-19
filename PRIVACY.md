@@ -6,4 +6,4 @@ Type In does not save, log, or send your text to the developer, analytics servic
 
 You can clear the text by closing the popup. You can replace the clipboard text by typing directly into the popup. You can disable or remove the extension in your browser's extension settings.
 
-For privacy questions, use the support contact listed on the Type In Microsoft Edge Add-ons page.
+For privacy questions, use the support contact listed on the Type In extension page for your supported browser.
