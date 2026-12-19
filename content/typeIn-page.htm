@@ -1,18 +1,38 @@
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Type In</title>
-    <script src="../scripts/page-scripts.js"></script>
-    <link href="./site.css"  rel="stylesheet"/>
+    <link rel="stylesheet" href="site.css">
+    <script defer src="../scripts/page.js"></script>
 </head>
-
 <body>
-    <div>
-        <input type="password" id="typeIn-text" />
-        <button id='typeIn-btn'>Fill</button>
-    </div>
-    <script src="../scripts/page.js"></script>
+    <main>
+        <header>
+            <img src="../icons/typeIn128x128.png" alt="" width="28" height="28">
+            <h1>Type In</h1>
+        </header>
+        <section>
+            <div class="field-label">
+                <label for="typeIn-text">Text to insert</label>
+                <button type="button" id="paste" class="quiet">Paste</button>
+            </div>
+            <p id="hint">Select a field on the page first.</p>
+            <div class="input-wrap">
+                <input type="password" id="typeIn-text" aria-describedby="hint"
+                       autocomplete="off" spellcheck="false" autofocus>
+                <button type="button" id="drag" class="quiet" draggable="true" aria-label="Drag text"
+                        title="Drag text, or click to open a drag handle on the page">
+                    <span class="grip" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="actions">
+                <button type="button" id="fill">Fill field</button>
+                <button type="button" id="send-keys" aria-label="Send keys" title="Send keys one at a time">123</button>
+            </div>
+            <p id="status" role="status"></p>
+        </section>
+    </main>
 </body>
-
 </html>

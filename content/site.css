@@ -1,35 +1,167 @@
-input,
-input:focus,
-input:focus-visible {
-    border: hidden;
-    outline: none;
-    width: 450px;
-    background-color: #4e4e4e;
-    color: #eeeded
+:root {
+    color-scheme: light dark;
+    font: 14px/1.45 system-ui, sans-serif;
+    --surface: #f7f8fc;
+    --text: #18213a;
+    --muted: #4d5870;
+    --border: #a3acc0;
+    --accent: #2948bc;
+    --accent-hover: #1f389b;
+    --button-text: #fff;
 }
 
-button {
-    margin: 5px;
-    padding: 10px;
-    border-radius: 6px;
-    border: 1px solid #636363;
-    background-color: #1d1d1d;
-    color: #eeeded;
-}
-
-button:hover {
-    border-color: #868686;
-}
-
-button:focus {
-    border-color: #4e4e4e;
-}
-
-button:active {
-    border-color: #656262;
-    background-color: #272727;
+@media (prefers-color-scheme: dark) {
+    :root {
+        --surface: #1e2331;
+        --text: #f4f6ff;
+        --muted: #b5c0d8;
+        --border: #76839f;
+        --accent: #b3c3ff;
+        --accent-hover: #d3dcff;
+        --button-text: #17244e;
+    }
 }
 
 body {
-    background-color: #4e4e4e;
+    box-sizing: border-box;
+    width: 304px;
+    margin: 0;
+    padding: 18px;
+    color: var(--text);
+    background: var(--surface);
+}
+
+header, .actions, .field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+header {
+    margin-bottom: 16px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+label {
+    font-weight: 650;
+}
+
+.field-label {
+    justify-content: space-between;
+}
+
+p {
+    color: var(--muted);
+    margin: 2px 0 8px;
+    font-size: 13px;
+}
+
+input, button {
+    box-sizing: border-box;
+    min-height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+input {
+    width: 100%;
+    padding: 8px 10px;
+    background: Field;
+    color: FieldText;
+}
+
+.actions {
+    margin-top: 10px;
+}
+
+button {
+    padding: 6px 14px;
+    font-weight: 650;
+    color: var(--text);
+    background: transparent;
+    cursor: pointer;
+}
+
+button:hover {
+    background: Field;
+}
+
+.quiet {
+    min-height: 26px;
+    padding: 2px 6px;
+    border-color: transparent;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap input {
+    padding-right: 39px;
+}
+
+#drag {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    bottom: 4px;
+    display: grid;
+    width: 30px;
+    place-items: center;
+    cursor: grab;
+    user-select: none;
+}
+
+.grip {
+    width: 12px;
+    height: 18px;
+    pointer-events: none;
+    background: radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 0 / 6px 6px;
+}
+
+#drag:active {
+    cursor: grabbing;
+}
+
+#send-keys {
+    padding: 4px 7px;
+    min-height: 30px;
+    font: 650 11px/1 system-ui, sans-serif;
+    letter-spacing: 0.04em;
+}
+
+#fill {
+    flex: 1;
+    border-color: transparent;
+    color: var(--button-text);
+    background: var(--accent);
+}
+
+#fill:hover {
+    background: var(--accent-hover);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+#status {
+    margin: 8px 0 0;
+}
+
+#status:empty {
+    margin: 0;
 }
